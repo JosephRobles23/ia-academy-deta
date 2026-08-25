@@ -1,0 +1,712 @@
+<title>Factibilidad MVP</title>
+<style>
+@font-face {
+  font-family: 'Display';
+  src: local('Segoe UI Semibold'), local('SF Pro Display Semibold'), local('Helvetica Neue Bold');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Body';
+  src: local('Segoe UI'), local('SF Pro Text'), local('Helvetica Neue');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Mono';
+  src: local('Cascadia Code'), local('SF Mono'), local('Consolas'), local('monospace');
+  font-weight: 400;
+}
+
+:root {
+  --bg: #FAFAF7;
+  --bg-surface: #F0EFE9;
+  --bg-card: #FFFFFF;
+  --text-primary: #1A1A18;
+  --text-secondary: #5C5B55;
+  --text-muted: #8A8880;
+  --accent: #2D6A4F;
+  --accent-light: #D8F3DC;
+  --accent-muted: #74A68C;
+  --risk-high: #C0392B;
+  --risk-high-bg: #FADBD8;
+  --risk-med: #D4860B;
+  --risk-med-bg: #FEF5E7;
+  --risk-low: #2D6A4F;
+  --risk-low-bg: #D8F3DC;
+  --border: #DDD9CE;
+  --border-light: #ECEADE;
+  --verdict-go: #2D6A4F;
+  --verdict-caution: #D4860B;
+  --verdict-stop: #C0392B;
+  --shadow: rgba(26,26,24,0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413;
+    --bg-surface: #1E1E1C;
+    --bg-card: #252523;
+    --text-primary: #E8E7E2;
+    --text-secondary: #A9A89F;
+    --text-muted: #706F68;
+    --accent: #52B788;
+    --accent-light: #1B3A2A;
+    --accent-muted: #74A68C;
+    --risk-high: #E74C3C;
+    --risk-high-bg: #3A1A17;
+    --risk-med: #F0A030;
+    --risk-med-bg: #3A2E17;
+    --risk-low: #52B788;
+    --risk-low-bg: #1B3A2A;
+    --border: #333330;
+    --border-light: #2A2A27;
+    --verdict-go: #52B788;
+    --verdict-caution: #F0A030;
+    --verdict-stop: #E74C3C;
+    --shadow: rgba(0,0,0,0.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413;
+  --bg-surface: #1E1E1C;
+  --bg-card: #252523;
+  --text-primary: #E8E7E2;
+  --text-secondary: #A9A89F;
+  --text-muted: #706F68;
+  --accent: #52B788;
+  --accent-light: #1B3A2A;
+  --accent-muted: #74A68C;
+  --risk-high: #E74C3C;
+  --risk-high-bg: #3A1A17;
+  --risk-med: #F0A030;
+  --risk-med-bg: #3A2E17;
+  --risk-low: #52B788;
+  --risk-low-bg: #1B3A2A;
+  --border: #333330;
+  --border-light: #2A2A27;
+  --verdict-go: #52B788;
+  --verdict-caution: #F0A030;
+  --verdict-stop: #E74C3C;
+  --shadow: rgba(0,0,0,0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Body', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 56px;
+}
+.header-eyebrow {
+  font-family: 'Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.header h1 {
+  font-family: 'Display', system-ui, sans-serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-wrap: balance;
+  margin-bottom: 16px;
+}
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: 'Mono', monospace;
+}
+.header-meta span { white-space: nowrap; }
+
+/* Verdict banner */
+.verdict-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--verdict-caution);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.verdict-icon {
+  font-size: 28px;
+  line-height: 1;
+  margin-top: 2px;
+}
+.verdict-content h2 {
+  font-family: 'Display', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--verdict-caution);
+}
+.verdict-content p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Section headings */
+.section {
+  margin-bottom: 48px;
+}
+.section-title {
+  font-family: 'Display', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Component cards */
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.component-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+.component-card h3 {
+  font-family: 'Display', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.component-card .subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'Mono', monospace;
+  margin-bottom: 12px;
+}
+.component-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Spec table */
+.spec-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+thead {
+  background: var(--bg-surface);
+}
+th {
+  font-family: 'Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+tr:last-child td { border-bottom: none; }
+td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Risk pills */
+.risk {
+  display: inline-block;
+  font-family: 'Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.risk-high { background: var(--risk-high-bg); color: var(--risk-high); }
+.risk-med { background: var(--risk-med-bg); color: var(--risk-med); }
+.risk-low { background: var(--risk-low-bg); color: var(--risk-low); }
+
+/* Findings list */
+.finding {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+.finding-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.finding h4 {
+  font-family: 'Display', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+.finding p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.finding .detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Cost breakdown */
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+  align-items: baseline;
+}
+.cost-row:last-child { border-bottom: none; }
+.cost-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.cost-value {
+  font-family: 'Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+.cost-total {
+  border-top: 2px solid var(--border);
+  margin-top: 4px;
+  padding-top: 12px;
+}
+.cost-total .cost-value {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+/* Pipeline diagram */
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 24px 0;
+}
+.pipeline-step {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  min-height: 64px;
+}
+.pipeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pipeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.pipeline-line {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+}
+.pipeline-content {
+  padding-bottom: 20px;
+}
+.pipeline-content h4 {
+  font-family: 'Display', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.pipeline-content .where {
+  font-family: 'Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-muted);
+  margin-bottom: 4px;
+}
+.pipeline-content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Callout */
+.callout {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.callout p {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.callout strong {
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .page { padding: 32px 16px 60px; }
+  .verdict-banner { grid-template-columns: 1fr; }
+  .verdict-icon { display: none; }
+  .component-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="page">
+
+  <header class="header">
+    <div class="header-eyebrow">Analisis de factibilidad</div>
+    <h1>MVP: OpenMontage local + Helios-Distilled en Modal</h1>
+    <div class="header-meta">
+      <span>19 ago 2026</span>
+      <span>Discovery IA Academy</span>
+    </div>
+  </header>
+
+  <!-- Verdict -->
+  <div class="verdict-banner">
+    <div class="verdict-icon">&#9888;&#65039;</div>
+    <div class="verdict-content">
+      <h2>Factible con reservas importantes</h2>
+      <p>OpenMontage corre local sin problema y ya tiene pipeline educativo ("Animated Explainer"). Helios-Distilled en Modal es viable pero el modelo requiere ~80 GB VRAM (H100 obligatoria a $3.95/h), cold starts de 30-90s por carga de pesos de 28 GB, y la calidad a 640&times;384 puede no alcanzar para video educativo final. El MVP es construible en 1-2 semanas si se acotan las escenas generativas a 2-3 clips cortos por lecci&oacute;n.</p>
+    </div>
+  </div>
+
+  <!-- Componentes verificados -->
+  <section class="section">
+    <h2 class="section-title">Componentes verificados contra la realidad</h2>
+
+    <div class="component-grid">
+      <div class="component-card">
+        <h3>OpenMontage</h3>
+        <div class="subtitle">local &middot; Python 3.10+ &middot; AGPLv3</div>
+        <p>Framework maduro con 100+ tools, 12 pipelines pre-configurados, Remotion para composici&oacute;n, Piper TTS local gratuito, y zero-key mode funcional. El pipeline "Animated Explainer" ya cubre el caso educativo. Claude Code es agente soportado de primera clase v&iacute;a CLAUDE.md.</p>
+      </div>
+      <div class="component-card">
+        <h3>Helios-Distilled</h3>
+        <div class="subtitle">14B params &middot; BF16 &middot; wan2.1 base</div>
+        <p>Modelo de difusi&oacute;n transformer. Soporta T2V, I2V y V2V. Genera a 19.5 FPS en H100 pero a resoluci&oacute;n 640&times;384. Chunks de 33 frames. Requiere ~80 GB VRAM en modo est&aacute;ndar, o ~6 GB con group offloading (mucho m&aacute;s lento).</p>
+      </div>
+      <div class="component-card">
+        <h3>Modal</h3>
+        <div class="subtitle">serverless GPU &middot; pay-per-second</div>
+        <p>H100 a $3.95/h, L40S a $1.95/h (pero solo 48 GB VRAM, insuficiente para 14B sin offloading). $30/mes cr&eacute;dito gratis. Volumes hasta 1 TB gratis para cachear pesos. Cobro por segundo real de uso.</p>
+      </div>
+      <div class="component-card">
+        <h3>Integraci&oacute;n</h3>
+        <div class="subtitle">OpenMontage &harr; Helios</div>
+        <p>OpenMontage ya soporta WAN 2.1 (base de Helios) como provider local. Crear un HeliosProvider que llame Modal v&iacute;a HTTP es un wrapper directo sobre la interfaz <code>BaseTool</code> existente. Esfuerzo estimado: 1-2 d&iacute;as.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discrepancias con discovery -->
+  <section class="section">
+    <h2 class="section-title">Discrepancias clave entre el discovery y la realidad</h2>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h4>Resoluci&oacute;n de Helios es 640&times;384, no HD</h4>
+        <span class="risk risk-high">ALTO</span>
+      </div>
+      <p>El discovery asume impl&iacute;citamente video de calidad producible. Helios genera a 640&times;384 &mdash; menos que 720p. Para video educativo final necesitar&iacute;a upscaling (OpenMontage tiene tools de enhancement), pero a&ntilde;ade costo y potencial degradaci&oacute;n.</p>
+      <div class="detail">Impacto: las escenas generativas se ver&aacute;n notoriamente peor que las escenas Remotion/captura que s&iacute; son HD nativas.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h4>VRAM: H100 es obligatoria, no opcional</h4>
+        <span class="risk risk-high">ALTO</span>
+      </div>
+      <p>El discovery plantea L40S (48 GB) como alternativa viable para benchmark. En realidad, el modelo de 14B par&aacute;metros en BF16 requiere ~28 GB solo para pesos + overhead de inferencia. En L40S necesitar&iacute;a group offloading, reduciendo FPS dram&aacute;ticamente. Para el MVP, H100 es la &uacute;nica opci&oacute;n pr&aacute;ctica.</p>
+      <div class="detail">El Experimento 4 (H100 vs L40S) del discovery sigue siendo &uacute;til para cuantificar la diferencia, pero la hip&oacute;tesis de "L40S como alternativa econ&oacute;mica" es d&eacute;bil.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h4>Cold start significativo en Modal</h4>
+        <span class="risk risk-med">MEDIO</span>
+      </div>
+      <p>28 GB de pesos deben cargarse en VRAM. Incluso con Modal Volumes (cache en disco), la transferencia a GPU toma 30-90 segundos. Para un video de 5 escenas con 2 generativas, eso son 1-3 minutos solo de cold starts si el container se apaga entre escenas.</p>
+      <div class="detail">Mitigaci&oacute;n: batching de todas las escenas Helios en una sola sesi&oacute;n GPU, o warm containers (costo fijo adicional).</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h4>OpenMontage ya tiene mucho de lo que el discovery propone construir</h4>
+        <span class="risk risk-low">POSITIVO</span>
+      </div>
+      <p>El discovery propone crear education skills, scene router, y QA desde cero. OpenMontage ya tiene: pipeline "Animated Explainer", sistema de skills en markdown, scene planning con clasificaci&oacute;n, self-review post-render, slideshow risk scoring, y human approval gates. No hay que reinventar &mdash; hay que configurar.</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h4>TTS: Piper es gratuito pero limitado en calidad</h4>
+        <span class="risk risk-med">MEDIO</span>
+      </div>
+      <p>OpenMontage incluye Piper TTS local (gratis, offline, espa&ntilde;ol disponible). Para el MVP funciona, pero la calidad de voz no es comparable a ElevenLabs o Google TTS. El discovery no especifica proveedor; para validaci&oacute;n inicial Piper es suficiente.</p>
+    </div>
+  </section>
+
+  <!-- Costos reales -->
+  <section class="section">
+    <h2 class="section-title">Costo estimado por video MVP</h2>
+    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+      Escenario: microlección de 3 minutos con 2 clips Helios de 5s cada uno, 3 escenas Remotion, 1 captura, narración Piper.
+    </p>
+
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 24px; box-shadow: 0 1px 2px var(--shadow);">
+      <div class="cost-row">
+        <span class="cost-label">GPU H100 &mdash; generación 2 clips (estimado ~60s GPU total con carga)</span>
+        <span class="cost-value">$0.066</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">GPU H100 &mdash; cold start (carga de pesos, ~45s)</span>
+        <span class="cost-value">$0.049</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Modal storage (28 GB modelo en Volume)</span>
+        <span class="cost-value">$0.00</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Piper TTS (local, gratuito)</span>
+        <span class="cost-value">$0.00</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Remotion + FFmpeg (local)</span>
+        <span class="cost-value">$0.00</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">Claude API (guion + scene planning, ~8K tokens)</span>
+        <span class="cost-value">~$0.10</span>
+      </div>
+      <div class="cost-row cost-total">
+        <span class="cost-label" style="font-weight: 600; color: var(--text-primary);">Total por video (escenario optimista, batch)</span>
+        <span class="cost-value">~$0.22</span>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 16px;">
+      <p><strong>Con regeneraciones:</strong> si el 50% de escenas Helios necesita regenerarse (QA falla), el costo sube a ~$0.30. Si adem&aacute;s usas ElevenLabs TTS ($0.30/min ~$0.90 por video), el total sube a ~$1.20 por video. La GPU es sorprendentemente barata; el TTS premium es el mayor costo variable.</p>
+    </div>
+  </section>
+
+  <!-- Pipeline MVP real -->
+  <section class="section">
+    <h2 class="section-title">Pipeline MVP realista</h2>
+
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="pipeline-marker"><div class="pipeline-dot"></div><div class="pipeline-line"></div></div>
+        <div class="pipeline-content">
+          <h4>Setup OpenMontage</h4>
+          <div class="where">local &middot; 2-3 horas</div>
+          <p>Clonar repo, <code>make setup</code>, configurar <code>.env</code> con key de Modal. Verificar que <code>make demo</code> produce output con zero-key mode.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-marker"><div class="pipeline-dot"></div><div class="pipeline-line"></div></div>
+        <div class="pipeline-content">
+          <h4>Deploy Helios en Modal</h4>
+          <div class="where">Modal &middot; 1-2 d&iacute;as</div>
+          <p>Crear app Modal con <code>modal.Image</code> que instale diffusers from source + dependencias. Montar pesos en Modal Volume. Exponer endpoint HTTP para <code>generate_video(prompt, duration, aspect_ratio)</code>. Testear con prompt simple.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-marker"><div class="pipeline-dot"></div><div class="pipeline-line"></div></div>
+        <div class="pipeline-content">
+          <h4>Crear HeliosProvider</h4>
+          <div class="where">local &middot; 1 d&iacute;a</div>
+          <p>Extender <code>BaseTool</code> de OpenMontage. El provider llama al endpoint Modal, descarga el .mp4 resultante, lo registra como asset. Encaja en el sistema de provider scoring existente.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-marker"><div class="pipeline-dot"></div><div class="pipeline-line"></div></div>
+        <div class="pipeline-content">
+          <h4>Configurar education skills</h4>
+          <div class="where">local &middot; 0.5 d&iacute;as</div>
+          <p>Crear skills markdown para microlearning PYME en <code>skills/</code>. Personalizar el pipeline "Animated Explainer" o crear <code>pipeline_defs/pyme_microlearning.yaml</code>. OpenMontage ya tiene el framework &mdash; solo se a&ntilde;ade contenido pedag&oacute;gico.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-marker"><div class="pipeline-dot"></div><div class="pipeline-line"></div></div>
+        <div class="pipeline-content">
+          <h4>Primera lecci&oacute;n end-to-end</h4>
+          <div class="where">local + Modal &middot; 1-2 d&iacute;as</div>
+          <p>Ejecutar el pipeline completo: Claude genera guion &rarr; scene plan clasifica escenas &rarr; Helios genera B-roll &rarr; Remotion genera diagramas &rarr; Piper narra &rarr; FFmpeg compone. Medir tiempos, costos, calidad.</p>
+        </div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-marker"><div class="pipeline-dot"></div><div class="pipeline-line"></div></div>
+        <div class="pipeline-content">
+          <h4>Validaci&oacute;n</h4>
+          <div class="where">local &middot; 1-2 d&iacute;as</div>
+          <p>Generar la misma lecci&oacute;n para bodega, restaurante y sal&oacute;n. Comparar personalizaci&oacute;n percibida. Evaluar si la calidad 640&times;384 upscaleada es aceptable para el caso de uso.</p>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-family: 'Mono', monospace; font-size: 12px; color: var(--text-muted);">Tiempo total estimado: 5-8 d&iacute;as de trabajo efectivo</p>
+  </section>
+
+  <!-- Tabla comparativa de riesgos -->
+  <section class="section">
+    <h2 class="section-title">Matriz de riesgos t&eacute;cnicos del MVP</h2>
+
+    <div class="spec-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Riesgo</th>
+            <th>Prob.</th>
+            <th>Impacto</th>
+            <th>Mitigaci&oacute;n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Calidad visual 640&times;384 insuficiente</td>
+            <td><span class="risk risk-high">ALTA</span></td>
+            <td>Video no publicable</td>
+            <td>Upscaling con tool de enhancement de OpenMontage; limitar Helios a B-roll donde baja resoluci&oacute;n es menos notoria</td>
+          </tr>
+          <tr>
+            <td>Cold start > 90s en Modal</td>
+            <td><span class="risk risk-med">MEDIA</span></td>
+            <td>Latencia alta en pipeline</td>
+            <td>Batch todas las escenas Helios en una llamada; Modal Volume para pesos; <code>keep_warm=1</code> si el costo justifica</td>
+          </tr>
+          <tr>
+            <td>Inconsistencia visual entre escenas Helios</td>
+            <td><span class="risk risk-high">ALTA</span></td>
+            <td>Video incoherente</td>
+            <td>Usar I2V con reference image para mantener personaje; seed control; aceptar que B-roll no necesita continuidad de personaje</td>
+          </tr>
+          <tr>
+            <td>Piper TTS suena artificial en espa&ntilde;ol</td>
+            <td><span class="risk risk-med">MEDIA</span></td>
+            <td>Percepci&oacute;n de baja calidad</td>
+            <td>Aceptable para MVP; migrar a ElevenLabs/Google TTS para producci&oacute;n</td>
+          </tr>
+          <tr>
+            <td>Diffusers from source rompe en Modal</td>
+            <td><span class="risk risk-low">BAJA</span></td>
+            <td>Bloqueo de deploy</td>
+            <td>Pinear commit espec&iacute;fico de diffusers; testear imagen Docker localmente primero</td>
+          </tr>
+          <tr>
+            <td>Licencia AGPLv3 de OpenMontage</td>
+            <td><span class="risk risk-low">BAJA</span></td>
+            <td>Restricci&oacute;n comercial</td>
+            <td>Para MVP/investigaci&oacute;n no aplica; para producto comercial evaluar si las extensiones cuentan como "derivative work"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Decision: que si, que no -->
+  <section class="section">
+    <h2 class="section-title">Qu&eacute; s&iacute; hacer y qu&eacute; no del discovery</h2>
+
+    <div class="component-grid">
+      <div class="component-card" style="border-left: 3px solid var(--verdict-go);">
+        <h3 style="color: var(--verdict-go);">Mantener del discovery</h3>
+        <div class="subtitle">validado por la investigaci&oacute;n</div>
+        <p style="line-height: 1.8;">
+          &bull; Arquitectura desacoplada (Claude razona, OpenMontage produce, Helios genera)<br>
+          &bull; Clasificador de escenas (Helios / Remotion / Captura)<br>
+          &bull; Prompts en ingl&eacute;s para Helios, narraci&oacute;n en espa&ntilde;ol<br>
+          &bull; Modal como infra GPU serverless<br>
+          &bull; Education skills como markdown<br>
+          &bull; Interfaz gen&eacute;rica VideoGenerationProvider<br>
+          &bull; Artefactos reproducibles por producci&oacute;n
+        </p>
+      </div>
+      <div class="component-card" style="border-left: 3px solid var(--verdict-stop);">
+        <h3 style="color: var(--verdict-stop);">Ajustar o descartar</h3>
+        <div class="subtitle">no se alinea con la realidad</div>
+        <p style="line-height: 1.8;">
+          &bull; No construir education skills desde cero &mdash; OpenMontage ya tiene el framework, solo agregar contenido<br>
+          &bull; No planificar benchmark L40S &mdash; VRAM insuficiente para inferencia fluida<br>
+          &bull; No esperar video HD de Helios &mdash; es 640&times;384 nativo<br>
+          &bull; No asumir que Helios mantiene consistencia de personaje entre escenas &mdash; el propio repo advierte que I2V es inferior a T2V<br>
+          &bull; No construir Scene Router custom &mdash; OpenMontage ya tiene provider scoring de 7 dimensiones<br>
+          &bull; No crear QA desde cero &mdash; OpenMontage tiene post-render self-review, FFprobe validation, y slideshow risk scoring
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recomendacion final -->
+  <section class="section">
+    <h2 class="section-title">Recomendaci&oacute;n</h2>
+
+    <div class="callout">
+      <p><strong>Proceder con el MVP, pero redefinir el scope generativo.</strong> El valor real est&aacute; en la orquestaci&oacute;n pedag&oacute;gica (Claude + OpenMontage), no en la generaci&oacute;n de video con Helios. Helios a 640&times;384 funciona como B-roll ambiental (bodeguera atendiendo, emprendedor revisando pedidos) pero no como pieza central del video. El MVP debe demostrar que la personalizaci&oacute;n por rubro funciona &mdash; si la misma lecci&oacute;n adaptada para bodega/restaurante/sal&oacute;n se siente distinta y &uacute;til, la hip&oacute;tesis est&aacute; validada independientemente de la calidad visual de las escenas generativas.</p>
+    </div>
+
+    <p style="color: var(--text-secondary); font-size: 14px; margin-top: 16px;">
+      Si la calidad de Helios resulta insuficiente incluso para B-roll, OpenMontage soporta 20+ providers de video alternativos (Kling, Runway, Veo 3.1) que generan a mayor resoluci&oacute;n v&iacute;a API cloud. El discovery ya anticipa esto correctamente con el principio MODEL-AGNOSTIC.
+    </p>
+  </section>
+
+</div>
