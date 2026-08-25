@@ -1,0 +1,68 @@
+asset_generation:
+  consistency_anchors:
+  - Personajes peruanos ficticios recurrentes con continuidad de rostro, vestuario
+    y espacio
+  - Fotografía 16:9 natural y documental, nunca publicitaria
+  - Sin texto, logos, marcas de agua ni interfaces dentro de la fotografía
+  - Toda la tipografía y marca Xertica se agregan en Remotion
+  image_prompt_prefix: photorealistic-natural documentary photography, authentic Peruvian
+    small business, natural available light, realistic skin and fabric texture
+audio:
+  music_mood: sin música
+  music_volume: 0.0
+  voice_style: español peruano neutro, voz femenina cálida y cercana, ritmo docente,
+    sin tono publicitario
+chart_palette:
+- '#1899AF'
+- '#FAF338'
+- '#C45BAA'
+- '#2E8B5A'
+- '#5C3A8A'
+- '#E8651E'
+identity:
+  best_for: Custom playbook for educational warm content
+  category: minimalist
+  mood: warm
+  name: custom-xertica-mype
+  pace: moderate
+motion:
+  animation_style: movimiento editorial preciso, pausado, sin rebotes decorativos
+  pacing_rules:
+    max_scene_hold_seconds: 6.0
+    min_scene_hold_seconds: 2.0
+    stat_card_hold_seconds: 4.0
+    text_card_hold_seconds: 3.5
+    transition_duration_seconds: 0.4
+  transitions:
+  - gentle-dissolve
+  - paper-slide
+  - color-block-wipe
+quality_rules:
+- Contraste mínimo 4.5:1 para texto
+- Usar un máximo de tres acentos Xertica por escena
+- Las fotografías deben parecer negocios peruanos cotidianos y reales
+- No generar texto, logos ni marcas de agua dentro de fotografías
+- Mantener continuidad de personajes y vestuario
+typography:
+  body:
+    font: Inter
+    weight: 400
+  headings:
+    font: Helvetica Neue
+    weight: 700
+visual_language:
+  color_palette:
+    accent:
+    - '#FAF338'
+    - '#C45BAA'
+    - '#2E8B5A'
+    - '#E8651E'
+    background: '#FFFEF8'
+    primary:
+    - '#1A1814'
+    - '#1899AF'
+    - '#5C3A8A'
+    text: '#1A1814'
+  composition: retícula editorial asimétrica de 12 columnas, bloques de color y abundante
+    espacio negativo
+  texture: papel marfil cálido combinado con fotografía documental realista y natural
